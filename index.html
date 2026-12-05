@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Konferensiya, forum, konsert va mahorat darslarini yaratish, zal o‘rinlarini tanlash, mehmonlarni nazorat qilish va elektron chiptalar savati platformasi." />
+    <meta property="og:title" content="DAVRA — Tadbirlarni Boshqarish Platformasi" />
+    <meta property="og:description" content="Tadbirlar yaratish, interaktiv zal o‘rinlari xaritasi, mehmonlar nazorati va elektron chiptalar savati." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./images/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="img" href="./images/logo.webp">
+    <title>DAVRA — Tadbirlarni Boshqarish va Chiptalar Platformasi</title>
+</head>
+<body>
+    <div id="loader" class="davra-preloader">
+      <div class="preloader-blueprint"></div>
+      <div class="preloader-box">
+        <svg viewBox="0 0 260 175" fill="none" class="preloader-svg" aria-hidden="true">
+          <path d="M36 142A94 94 0 0 1 224 142" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="5 5" />
+          <path d="M58 142A72 72 0 0 1 202 142" stroke="#3B82F6" stroke-width="2" class="draw-arch" />
+          <path d="M84 142A46 46 0 0 1 176 142" stroke="#F59E0B" stroke-width="2" class="draw-arch-fast" />
+          <polygon points="104,142 156,142 146,118 114,118" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="1.6" />
+          <line x1="130" y1="36" x2="106" y2="118" stroke="rgba(245,158,11,0.45)" stroke-width="1.4" />
+          <line x1="130" y1="36" x2="154" y2="118" stroke="rgba(245,158,11,0.45)" stroke-width="1.4" />
+          <circle cx="130" cy="36" r="7" fill="#F59E0B" class="pulse-beacon" />
+        </svg>
+        <div class="font-display preloader-wordmark">DAVRA</div>
+        <p id="loaderStage" class="preloader-msg">Tadbirlar taqvimi va zal xaritasi tayyorlanmoqda...</p>
+        <div class="loader-meter">
+          <div class="loader-track"><div id="loaderBar" class="loader-fill"></div></div>
+          <span id="loaderPct" class="font-mono loader-pct">0%</span>
+        </div>
+        <button id="skipLoaderBtn" type="button" class="loader-skip-btn">Darhol kirish</button>
+      </div>
+    </div>
+
+    <div id="scrollTrack" class="scroll-progress"></div>
+
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a href="#sahna" class="brand-link">
+          <svg viewBox="0 0 48 48" fill="none" class="brand-crest" aria-hidden="true">
+            <rect x="3" y="3" width="42" height="42" rx="10" fill="#132043" stroke="rgba(255,255,255,0.18)" stroke-width="1.4" />
+            <path d="M10 35A14 14 0 0 1 38 35" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+            <path d="M15 35A9 9 0 0 1 33 35" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+            <polygon points="19,35 29,35 27,27 21,27" fill="#FFFFFF" />
+            <circle cx="24" cy="14" r="3" fill="#F59E0B" />
+          </svg>
+          <span class="font-display brand-text">DAVRA</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#">Bosh sahifa</a>
+          <a href="#tadbirlar">Tadbirlar</a>
+          <a href="#boshqaruv">Tashkilotchi</a>
+          <a href="#zal">Zal Xaritasi</a>
+          <a href="#mehmonlar">Mehmonlar</a>
+        </nav>
+
+        <button id="openCartBtn" type="button" class="cart-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 9h14l-1.3 11H6.3L5 9z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+          <span>Savat</span>
+          <span id="cartBadge" class="font-mono cart-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="sahna" class="hero-band">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span>Tadbirlarni Boshqarish Platformasi</span>
+              <span aria-hidden="true">·</span>
+              <span>Chipta va Zal Nazorati</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-mono">Toshkent 2026</span>
+            </div>
+
+            <h1 class="font-display hero-title">Tadbirlarni rejalashtiring, o‘rinlarni boshqaring va chiptalarni soting.</h1>
+
+            <p class="hero-lead">
+              Konferensiya, biznes forum, konsert va mahorat darslari uchun yagona markaz: yangi tadbir e’lon qiling, zal xaritasidan o‘rin belgilang va mehmonlar ro‘yxatini real vaqtda yuriting.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#tadbirlar" class="btn-cobalt">
+                <span>Tadbirlarni ko‘rish</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="#boshqaruv" class="btn-navy-outline">Tadbir yaratish</a>
+            </div>
+
+            <div class="hero-kpis">
+              <div class="hkpi-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                <div>
+                  <span>Faol tadbirlar</span>
+                  <strong id="heroEventsCount" class="font-mono">4 ta tadbir</strong>
+                </div>
+              </div>
+              <div class="hkpi-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.9"><path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/></svg>
+                <div>
+                  <span>Sotilgan chiptalar</span>
+                  <strong id="heroTicketsCount" class="font-mono">792 dona</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="images/event_hero_auditorium_1796398463573.jpg" referrerpolicy="no-referrer" alt="Zamonaviy xalqaro konferensiya zali va asosiy sahna" />
+            <div class="hero-scrim"></div>
+            <div class="hero-spotlight">
+              <div>
+                <span class="font-mono spot-kicker">Bosh Sahna · 18 Dekabr</span>
+                <h2 class="font-display spot-title">Markaziy Osiyo Texnologiya Sammiti 2026</h2>
+              </div>
+              <button id="heroQuickBookBtn" type="button" class="btn-amber">Chipta band qilish</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-strip">
+          <div class="shell strip-grid">
+            <div class="strip-cell">
+              <span>Elektron chiptalar</span>
+              <strong class="font-mono">SVG QR-kodli avtomatik ruxsatnoma</strong>
+            </div>
+            <div class="strip-cell">
+              <span>Zal o‘rinlari</span>
+              <strong class="font-mono">VIP · Asosiy zal · Balkon xaritasi</strong>
+            </div>
+            <div class="strip-cell">
+              <span>Tashkilotchi paneli</span>
+              <strong class="font-mono">Yaratish · Tahrirlash · Nazorat</strong>
+            </div>
+            <div class="strip-cell">
+              <span>Chegirma promo-kodi</span>
+              <strong class="font-mono">DAVRA15 (-15% barcha chiptalarga)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tadbirlar" class="sec-light">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-cobalt">01. Tadbirlar Taqvimi va Chiptalar</p>
+              <h2 class="font-display sec-title">Yaqinlashib kelayotgan tadbirlar va jonli o‘rinlar holati</h2>
+            </div>
+
+            <div class="catalog-toolbar">
+              <div id="catFilterTabs" class="seg-tabs"></div>
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+                <input id="eventSearchInput" type="text" placeholder="Tadbir yoki manzil qidirish..." />
+              </div>
+              <select id="eventSortSelect" class="light-select" aria-label="Saralash">
+                <option value="date">Sana bo‘yicha</option>
+                <option value="price-asc">Arzondan qimmatga</option>
+                <option value="seats-desc">Bo‘sh o‘rinlar ko‘pligi</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="eventsGrid" class="events-grid"></div>
+        </div>
+      </section>
+
+      <section id="boshqaruv" class="sec-slate">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-cobalt">02. Tashkilotchi Boshqaruv Studiyasi</p>
+              <h2 class="font-display sec-title">Yangi tadbir qo‘shing va joriy tadbirlarni boshqaring</h2>
+            </div>
+          </div>
+
+          <div class="studio-split">
+            <form id="createEventForm" class="panel-card">
+              <div class="panel-title-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                <h3 class="font-display">Yangi tadbir e’lon qilish</h3>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="fld full-span">
+                  <label for="evTitle">Tadbir nomi</label>
+                  <input id="evTitle" type="text" required placeholder="Masalan: Namangan Sun’iy Intellekt Forumi" />
+                </div>
+                <div class="fld">
+                  <label for="evCat">Kategoriya</label>
+                  <select id="evCat">
+                    <option value="Konferensiya">Konferensiya</option>
+                    <option value="Musiqa">Musiqa</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Forum">Forum</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label for="evDate">Sana va vaqt</label>
+                  <input id="evDate" type="text" required placeholder="28 Dekabr, 14:00" />
+                </div>
+                <div class="fld">
+                  <label for="evVenue">O‘tkazilish joyi</label>
+                  <input id="evVenue" type="text" required placeholder="Humo Arena · Zal A" />
+                </div>
+                <div class="fld">
+                  <label for="evPrice">Chipta narxi (so‘m)</label>
+                  <input id="evPrice" type="number" min="20000" step="10000" value="180000" required />
+                </div>
+                <div class="fld">
+                  <label for="evCap">Umumiy o‘rinlar soni</label>
+                  <input id="evCap" type="number" min="20" max="5000" value="250" required />
+                </div>
+                <div class="fld">
+                  <label for="evSpeaker">Asosiy spiker / Jamoa</label>
+                  <input id="evSpeaker" type="text" required placeholder="Azizbek Rahimov" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-cobalt w-full" style="margin-top:16px;">Tadbirni platformaga qo‘shish</button>
+            </form>
+
+            <div class="studio-right">
+              <div id="orgKpiGrid" class="org-kpis"></div>
+
+              <div class="panel-card" style="padding:0;overflow:hidden;">
+                <div class="table-header-bar">
+                  <h3 class="font-display">Tadbirlar Nazorat Jadvali</h3>
+                  <span class="font-mono" style="font-size:12px;color:var(--muted);">Holatni bir bosishda o‘zgartiring</span>
+                </div>
+                <div id="orgEventsTable" class="table-scroll"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="zal" class="sec-navy">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-amber">03. Interaktiv Zal O‘rinlari Xaritasi</p>
+              <h2 class="font-display sec-title" style="color:#F8FAFC;">O‘zingizga qulay qator va sektorni SVG xaritadan tanlang</h2>
+            </div>
+
+            <div class="seat-legend">
+              <span class="leg-item"><i class="leg-box is-free"></i>Bo‘sh</span>
+              <span class="leg-item"><i class="leg-box is-vip"></i>VIP (280 000)</span>
+              <span class="leg-item"><i class="leg-box is-picked"></i>Tanlangan</span>
+              <span class="leg-item"><i class="leg-box is-taken"></i>Band</span>
+            </div>
+          </div>
+
+          <div class="seatmap-split">
+            <div class="stage-canvas-box">
+              <svg viewBox="0 0 560 74" fill="none" class="stage-arc-svg" aria-hidden="true">
+                <path d="M36 58Q280 8 524 58" stroke="#3B82F6" stroke-width="3" fill="rgba(29,78,216,0.14)" />
+                <text x="280" y="47" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">ASOSIY SAHNA VA EKRAN</text>
+              </svg>
+
+              <div id="seatMapGrid" class="seat-rows-wrap"></div>
+            </div>
+
+            <aside class="seat-summary-card">
+              <span class="font-mono spot-kicker">Zal Sektorini Band Qilish</span>
+              <h3 class="font-display" style="font-size:24px;margin-top:6px;">Tanlangan o‘rinlar</h3>
+              <p style="font-size:13px;color:#94A3B8;margin-top:6px;">Xaritadagi bo‘sh o‘rinlarni bosing. Tanlangan joylar avtomatik hisoblanib savatga qo‘shiladi.</p>
+
+              <div class="seat-event-pick">
+                <label for="seatEventSelect">Qaysi tadbir uchun</label>
+                <select id="seatEventSelect" class="dark-select"></select>
+              </div>
+
+              <div id="selectedSeatsBox" class="picked-seats-box">Hozircha o‘rin tanlanmadi</div>
+
+              <div class="seat-total-row">
+                <span>Jami qiymat</span>
+                <strong id="seatTotalVal" class="font-mono">0 so‘m</strong>
+              </div>
+
+              <button id="addSeatsToCartBtn" type="button" class="btn-amber w-full">O‘rinlarni savatga qo‘shish</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="mehmonlar" class="sec-light">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-cobalt">04. Mehmonlar va Ro‘yxatdan O‘tkazish (Check-in)</p>
+              <h2 class="font-display sec-title">Ishtirokchilarni qo‘shing va kirish holatini belgilang</h2>
+            </div>
+
+            <div id="guestStatsSummary" class="guest-summary-inline font-mono"></div>
+          </div>
+
+          <div class="guest-split">
+            <form id="addGuestForm" class="panel-card">
+              <h3 class="font-display" style="font-size:20px;margin-bottom:14px;">Mehmon qo‘shish</h3>
+              <div class="fld">
+                <label for="gName">To‘liq ism</label>
+                <input id="gName" type="text" required placeholder="Farux Aliyev" />
+              </div>
+              <div class="fld" style="margin-top:10px;">
+                <label for="gEvent">Tadbir</label>
+                <select id="gEvent"></select>
+              </div>
+              <div class="fld" style="margin-top:10px;">
+                <label for="gTier">Chipta turi</label>
+                <select id="gTier">
+                  <option value="Standart">Standart</option>
+                  <option value="VIP">VIP</option>
+                  <option value="Spiker">Spiker</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-cobalt w-full" style="margin-top:14px;">Ro‘yxatga qo‘shish</button>
+            </form>
+
+            <div class="panel-card" style="padding:0;overflow:hidden;">
+              <div id="guestsTableWrap" class="table-scroll"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="davra-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div>
+            <a href="#sahna" class="brand-link">
+              <svg viewBox="0 0 48 48" fill="none" class="brand-crest" aria-hidden="true">
+                <rect x="3" y="3" width="42" height="42" rx="10" fill="#132043" stroke="rgba(255,255,255,0.18)" stroke-width="1.4" />
+                <path d="M10 35A14 14 0 0 1 38 35" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+                <path d="M15 35A9 9 0 0 1 33 35" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+                <polygon points="19,35 29,35 27,27 21,27" fill="#FFFFFF" />
+                <circle cx="24" cy="14" r="3" fill="#F59E0B" />
+              </svg>
+              <span class="font-display brand-text">DAVRA</span>
+            </a>
+            <p class="footer-note">Tadbir tashkilotchilari va ishtirokchilari uchun chipta savdosi, zal o‘rinlari va check-in boshqaruv platformasi.</p>
+          </div>
+
+          <div>
+            <h4 class="f-head">Bo‘limlar</h4>
+            <ul class="f-links">
+              <li><a href="#tadbirlar">Tadbirlar Taqvimi</a></li>
+              <li><a href="#boshqaruv">Tashkilotchi Studiyasi</a></li>
+              <li><a href="#zal">Zal O‘rinlari Xaritasi</a></li>
+              <li><a href="#mehmonlar">Mehmonlar Nazorati</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="f-head">Aloqa</h4>
+            <div class="f-contact">
+              <p>Namangan · sokin ko‘chasi 17</p>
+              <p class="font-mono">muhammadrizo@davraevents.uz</p>
+              <p class="font-mono">+998 97 254 74 74</p>
+              <p class="font-mono">Promo-kod: DAVRA15</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="f-copy">© 2026 DAVRA Platformasi. Barcha tizimlar faol.</p>
+          <div class="f-actions">
+            <button id="replayLoaderBtn" type="button" class="f-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Loadingni ko‘rish</span>
+            </button>
+            <button id="scrollTopBtn" type="button" class="f-btn">
+              <span>Yuqoriga</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="cartDrawer" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-label="Chiptalar savati">
+      <aside class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <h3 class="font-display" style="font-size:24px;line-height:1;">Chiptalar Savati</h3>
+            <p style="font-size:12px;color:var(--muted);">Tanlangan tadbir chiptalari va zal o‘rinlari</p>
+          </div>
+          <button id="closeCartBtn" type="button" class="icon-close-btn" aria-label="Savatni yopish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div id="cartItemsWrap" class="drawer-body"></div>
+
+        <form id="checkoutForm" class="drawer-foot hidden">
+          <div class="promo-row">
+            <input id="promoInput" type="text" placeholder="Promo-kod: DAVRA15" class="font-mono" />
+            <button id="applyPromoBtn" type="button" class="btn-outline-slate">Qo‘llash</button>
+          </div>
+
+          <div id="cartTotalsBox" class="totals-box"></div>
+
+          <input id="buyerName" type="text" required placeholder="Ismingiz (chiptada ko‘rsatiladi)" />
+          <input id="buyerEmail" type="email" required placeholder="Elektron pochta (QR chipta uchun)" />
+          <button type="submit" class="btn-cobalt w-full">Buyurtmani rasmiylashtirish</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="toastMsg" class="toast-box hidden"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
